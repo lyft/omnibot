@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; omnibot 1.0.3-022a75 documentation</title>
+  <title>Index &mdash; omnibot 1.0.3-dbe957 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
       <link rel="stylesheet" type="text/css" href="_static/css/omnibot.css" />
 
@@ -36,7 +36,7 @@
               <img src="_static/logo.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                1.0.3-022a75
+                1.0.3-dbe957
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -368,9 +368,11 @@
 </li>
       <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.interactive_component.InteractiveComponent.actions">actions (omnibot.services.slack.interactive_component.InteractiveComponent property)</a>
 </li>
+      <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.bot.Bot.allowed_bot_messages">allowed_bot_messages (omnibot.services.slack.bot.Bot property)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.bot.Bot.allowed_bot_messages">allowed_bot_messages (omnibot.services.slack.bot.Bot property)</a>
+      <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.bot.Bot.allowed_message_subtypes">allowed_message_subtypes (omnibot.services.slack.bot.Bot property)</a>
 </li>
       <li><a href="autogen/omnibot.authnz.html#omnibot.authnz.allowed_paths">allowed_paths() (in module omnibot.authnz)</a>
 </li>
@@ -1143,6 +1145,8 @@
 </li>
       <li><a href="autogen/omnibot.html#omnibot.settings.parse_allowed_bot_messages">parse_allowed_bot_messages() (in module omnibot.settings)</a>
 </li>
+      <li><a href="autogen/omnibot.html#omnibot.settings.parse_allowed_message_subtypes">parse_allowed_message_subtypes() (in module omnibot.settings)</a>
+</li>
       <li><a href="autogen/omnibot.html#omnibot.processor.parse_kwargs">parse_kwargs() (in module omnibot.processor)</a>
 </li>
       <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.interactive_component.InteractiveComponent.parsed_channel">parsed_channel (omnibot.services.slack.interactive_component.InteractiveComponent property)</a>
@@ -1153,10 +1157,10 @@
         <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.slash_command.SlashCommand.parsed_text">(omnibot.services.slack.slash_command.SlashCommand property)</a>
 </li>
       </ul></li>
-      <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.interactive_component.InteractiveComponent.parsed_user">parsed_user (omnibot.services.slack.interactive_component.InteractiveComponent property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.interactive_component.InteractiveComponent.parsed_user">parsed_user (omnibot.services.slack.interactive_component.InteractiveComponent property)</a>
+</li>
       <li><a href="autogen/omnibot.services.slack.html#omnibot.services.slack.base_message.BaseMessage.payload">payload (omnibot.services.slack.base_message.BaseMessage property)</a>
 
       <ul>
@@ -1297,6 +1301,8 @@
 </li>
       <li><a href="autogen/tests.unit.omnibot.services.slack.html#tests.unit.omnibot.services.slack.message_test.test_allowed_bot_message_wildcard">test_allowed_bot_message_wildcard() (in module tests.unit.omnibot.services.slack.message_test)</a>
 </li>
+      <li><a href="autogen/tests.unit.omnibot.services.slack.html#tests.unit.omnibot.services.slack.message_test.test_allowed_message_subtype">test_allowed_message_subtype() (in module tests.unit.omnibot.services.slack.message_test)</a>
+</li>
       <li><a href="autogen/tests.unit.omnibot.authnz.html#tests.unit.omnibot.authnz.authnz_test.test_allowed_paths">test_allowed_paths() (in module tests.unit.omnibot.authnz.authnz_test)</a>
 </li>
       <li><a href="autogen/omnibot.callbacks.html#omnibot.callbacks.message_callbacks.test_callback">test_callback() (in module omnibot.callbacks.message_callbacks)</a>
@@ -1389,6 +1395,8 @@
 </li>
       <li><a href="autogen/tests.unit.omnibot.html#tests.unit.omnibot.settings_test.test_parse_allowed_bot_messages">test_parse_allowed_bot_messages() (in module tests.unit.omnibot.settings_test)</a>
 </li>
+      <li><a href="autogen/tests.unit.omnibot.html#tests.unit.omnibot.settings_test.test_parse_allowed_message_subtypes">test_parse_allowed_message_subtypes() (in module tests.unit.omnibot.settings_test)</a>
+</li>
       <li><a href="autogen/tests.unit.omnibot.html#tests.unit.omnibot.settings_test.test_primary_slack_bot">test_primary_slack_bot() (in module tests.unit.omnibot.settings_test)</a>
 </li>
       <li><a href="autogen/tests.integration.routes.html#tests.integration.routes.test_send_im.test_send_bot_im">test_send_bot_im() (in module tests.integration.routes.test_send_im)</a>
@@ -1415,10 +1423,10 @@
 </li>
       <li><a href="autogen/tests.integration.routes.html#tests.integration.routes.test_slash_command.test_user_issues_echo_command">test_user_issues_echo_command() (in module tests.integration.routes.test_slash_command)</a>
 </li>
-      <li><a href="autogen/tests.integration.routes.html#tests.integration.routes.test_interactive.test_view_submission_synchronous">test_view_submission_synchronous() (in module tests.integration.routes.test_interactive)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="autogen/tests.integration.routes.html#tests.integration.routes.test_interactive.test_view_submission_synchronous">test_view_submission_synchronous() (in module tests.integration.routes.test_interactive)</a>
+</li>
       <li><a href="autogen/tests.integration.html#tests.integration.conftest.TestClient">TestClient (class in tests.integration.conftest)</a>
 </li>
       <li><a href="autogen/tests.integration.html#tests.integration.conftest.TestInternalClient">TestInternalClient (class in tests.integration.conftest)</a>
