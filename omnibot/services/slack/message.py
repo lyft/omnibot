@@ -53,8 +53,8 @@ class Message(BaseMessage):
         elif self.user and self.user == "USLACKBOT":
             logger.debug("ignoring message from slackbot", extra=self.event_trace)
             unsupported = True
-        # For now, ignore all event subtypes
-        elif self.subtype:
+        # Ignore event subtypes, unless the bot opts in to the subtype
+        elif self.subtype and self.subtype not in self.bot.allowed_message_subtypes:
             extra = {"subtype": self.subtype}
             extra.update(self.event_trace)
             logger.debug(

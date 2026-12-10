@@ -216,6 +216,51 @@ def test_allowed_bot_message(mocker, settings_override):
         Message(_bot, event_copy, event_trace)
 
 
+def test_allowed_message_subtype(mocker, settings_override):
+    settings_override(
+        ALLOWED_MESSAGE_SUBTYPES={"testteam": {"echobot": ["file_share"]}},
+    )
+    _team = Team.get_team_by_name("testteam")
+    _bot = Bot.get_bot_by_name(_team, "echobot")
+    event = {
+        "ts": "1234567.12",
+        "user": "U12345678",
+        "subtype": "file_share",
+        "text": "",
+        "channel": "C123456AB",
+    }
+    event_trace = {}
+    mocker.patch("omnibot.services.slack.get_user").return_value = {}
+    mocker.patch("omnibot.services.slack.get_channel").return_value = {}
+
+    _message = Message(_bot, event, event_trace)
+    assert _message.subtype == "file_share"
+    assert _message.channel_id == "C123456AB"
+
+    # Other subtypes are still ignored
+    event_copy = copy.deepcopy(event)
+    event_copy["subtype"] = "message_changed"
+    with pytest.raises(MessageUnsupportedError):
+        Message(_bot, event_copy, event_trace)
+
+    # Another receiving bot doesn't inherit the opt in
+    _other_bot = Bot.get_bot_by_name(_team, "pingbot")
+    with pytest.raises(MessageUnsupportedError):
+        Message(_other_bot, event, event_trace)
+
+    # Bots posting an allowed subtype are still ignored
+    event_copy = copy.deepcopy(event)
+    event_copy["bot_id"] = "B12345678"
+    with pytest.raises(MessageUnsupportedError):
+        Message(_bot, event_copy, event_trace)
+
+    # Slackbot is still ignored
+    event_copy = copy.deepcopy(event)
+    event_copy["user"] = "USLACKBOT"
+    with pytest.raises(MessageUnsupportedError):
+        Message(_bot, event_copy, event_trace)
+
+
 @pytest.mark.parametrize(
     ("entry", "bot_id", "channel", "allowed"),
     [
