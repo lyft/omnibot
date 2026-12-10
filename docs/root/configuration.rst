@@ -127,6 +127,15 @@ Set either field to ``"*"`` to match any bot or any channel. A bot that applies 
         - bot_id: "*"
           channel: "*"
 
+A bot can also opt in to specific message subtypes from people, such as ``file_share`` for messages posted with an attachment. The subtype's event must carry its own top-level ``text``, so ``message_changed`` and ``message_deleted`` can't be enabled. Messages from bots and from slackbot are still ignored:
+
+.. code-block:: yaml
+
+    allowed_message_subtypes:
+      "example-production":
+        "docbot":
+        - file_share
+
 Bot Credential Configuration
 ============================
 

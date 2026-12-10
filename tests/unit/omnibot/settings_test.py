@@ -63,3 +63,16 @@ def test_parse_allowed_bot_messages():
         },
     }
     assert settings.parse_allowed_bot_messages(None) == {}
+
+
+def test_parse_allowed_message_subtypes():
+    allowed = settings.parse_allowed_message_subtypes(
+        {
+            "testteam": {
+                "echobot": ["file_share", "", None, 5],
+                "pingbot": None,
+            },
+        },
+    )
+    assert allowed == {"testteam": {"echobot": ["file_share"], "pingbot": []}}
+    assert settings.parse_allowed_message_subtypes(None) == {}

@@ -97,6 +97,28 @@ def parse_allowed_bot_messages(config):
 
 ALLOWED_BOT_MESSAGES = parse_allowed_bot_messages(_config.get("allowed_bot_messages"))
 
+
+def parse_allowed_message_subtypes(config):
+    allowed = {}
+    for team, bots in (config or {}).items():
+        allowed[team] = {}
+        for bot_name, subtypes in (bots or {}).items():
+            allowed[team][bot_name] = []
+            for subtype in subtypes or []:
+                if not isinstance(subtype, str) or not subtype:
+                    logger.warning(
+                        f"Ignoring allowed_message_subtypes entry for {team}/{bot_name} "
+                        f"that is not a subtype name: {subtype}",
+                    )
+                    continue
+                allowed[team][bot_name].append(subtype)
+    return allowed
+
+
+ALLOWED_MESSAGE_SUBTYPES = parse_allowed_message_subtypes(
+    _config.get("allowed_message_subtypes"),
+)
+
 HANDLERS = _config.get("handlers")
 HELP_CALLBACK = _config.get("help_callback")
 DEFAULT_TO_HELP = _config.get("default_to_help", True)

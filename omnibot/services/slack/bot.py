@@ -121,6 +121,11 @@ class Bot:
         return {(entry["bot_id"], entry["channel"]) for entry in entries}
 
     @property
+    def allowed_message_subtypes(self):
+        team_entries = settings.ALLOWED_MESSAGE_SUBTYPES.get(self.team.name, {})
+        return set(team_entries.get(self.name, []))
+
+    @property
     def interactive_component_handlers(self):
         return self._interactive_component_handlers
 
