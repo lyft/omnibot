@@ -370,7 +370,10 @@ def _handle_post_message(message: BaseMessage, kwargs):
     try:
         thread_ts = kwargs.pop("thread_ts")
     except KeyError:
-        if message.channel.get("is_im"):
+        # An interactive component's channel is slack's raw payload, which has no
+        # is_im and is missing for views; the full object is in parsed_channel.
+        channel_data = getattr(message, "parsed_channel", None) or message.channel or {}
+        if channel_data.get("is_im"):
             thread_ts = None
         else:
             thread_ts = message.ts

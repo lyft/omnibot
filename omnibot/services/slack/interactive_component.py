@@ -162,6 +162,14 @@ class InteractiveComponent:
         return self._payload["action_ts"]
 
     @property
+    def ts(self):
+        """
+        The timestamp of the message the component belongs to, or None if it
+        doesn't belong to one, as with views and global shortcuts.
+        """
+        return self._payload["message_ts"] or (self.message or {}).get("ts")
+
+    @property
     def trigger_id(self):
         return self._payload["trigger_id"]
 

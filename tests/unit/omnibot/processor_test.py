@@ -3,6 +3,7 @@ from copy import deepcopy
 import pytest
 
 from omnibot import processor
+from omnibot.services.slack.interactive_component import InteractiveComponent
 from omnibot.services.slack.message import Message
 
 
@@ -81,3 +82,51 @@ def test_action_token_header_is_isolated_to_each_handler(
         assert event == original_event
         assert bot.message_handlers == original_handlers
     assert "synthetic-action-token" not in repr(log.call_args_list)
+
+
+@pytest.mark.parametrize(
+    "component,slack_channel,expected",
+    [
+        (
+            {"channel": {"id": "C1", "name": "general"}, "message": {"ts": "1.0"}},
+            {"id": "C1", "is_channel": True},
+            {"channel": "C1", "thread_ts": "1.0"},
+        ),
+        (
+            {"channel": {"id": "C1", "name": "general"}, "message_ts": "2.0"},
+            {"id": "C1", "is_channel": True},
+            {"channel": "C1", "thread_ts": "2.0"},
+        ),
+        (
+            {"channel": {"id": "D1", "name": "directmessage"}, "message_ts": "2.0"},
+            {"id": "D1", "is_im": True},
+            {"channel": "D1"},
+        ),
+        # Views and global shortcuts have neither a channel nor a message
+        ({"kwargs": {"channel": "pong"}}, {}, {"channel": "pong"}),
+    ],
+)
+def test_interactive_component_post_message_default_thread(
+    component,
+    slack_channel,
+    expected,
+    mocker,
+):
+    mocker.patch("omnibot.services.slack.get_channel", return_value=slack_channel)
+    client = mocker.patch("omnibot.services.slack.client").return_value
+    client.api_call.return_value = {"ok": True}
+    kwargs = {"text": "hi", **component.pop("kwargs", {})}
+    component = InteractiveComponent(
+        mocker.Mock(),
+        {"type": "message_action", "callback_id": "test", **component},
+        {},
+    )
+    mocker.patch.object(
+        processor,
+        "_handle_callback",
+        return_value={"actions": [{"action": "chat.postMessage", "kwargs": kwargs}]},
+    )
+
+    processor._handle_interactive_component_callback(component, {}, "ephemeral")
+
+    client.api_call.assert_called_once_with("chat.postMessage", text="hi", **expected)
