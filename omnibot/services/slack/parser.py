@@ -194,6 +194,11 @@ def unextract_specials(text):
         return text
 
 
+def _replace_label(text, label, replacement):
+    # Don't replace a label that's only the start of a longer one, like @bob in @bobby
+    return re.sub(rf"{re.escape(label)}(?![\w-])", lambda _: replacement, text)
+
+
 def unextract_channels(text, bot):
     statsd = stats.get_statsd_client()
     with statsd.timer("parser.unextract_channels"):
@@ -203,7 +208,8 @@ def unextract_channels(text, bot):
             channel = slack.get_channel_by_name(bot, label.strip())
             if not channel:
                 continue
-            text = text.replace(
+            text = _replace_label(
+                text,
                 "#{}".format(channel["name"]),
                 "<#{}|{}>".format(channel["id"], channel["name"]),
             )
@@ -222,7 +228,8 @@ def unextract_users(text, bot):
             user = slack.get_user_by_name(bot, label)
             if not user:
                 continue
-            text = text.replace(
+            text = _replace_label(
+                text,
                 label,
                 "<@{}|{}>".format(user["id"], slack.get_name_from_user(user)),
             )
